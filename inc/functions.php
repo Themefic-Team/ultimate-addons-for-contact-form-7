@@ -21,6 +21,11 @@ if ( file_exists( UACF7_PATH . 'admin/admin-menu.php' ) ) {
 	require_once UACF7_PATH . 'admin/admin-menu.php';
 }
 
+// Pro feature information (All Addons cards, editor notices, tag generator hints).
+if ( file_exists( UACF7_PATH . 'inc/class-uacf7-pro-upsell.php' ) ) {
+	require_once UACF7_PATH . 'inc/class-uacf7-pro-upsell.php';
+}
+
 
 
 // Import export
@@ -289,7 +294,7 @@ if ( ! function_exists( 'uacf7_review_notice' ) ) {
 
 	function uacf7_review_notice() {
 		$get_current_screen = get_current_screen();
-		if ( $get_current_screen->base == 'dashboard' ) {
+		if ( $get_current_screen && $get_current_screen->base == 'dashboard' && current_user_can( 'manage_options' ) ) {
 			$current_user = wp_get_current_user();
 			?>
 			<style>
@@ -307,7 +312,7 @@ if ( ! function_exists( 'uacf7_review_notice' ) ) {
 
 				<?php echo wp_kses_post( sprintf(
 					/* translators: %1$s: User Name, %2$s: Plugin Name */
-					__( ' <p>Hey %1$s 👋, You have been using <b>%2$s</b> for quite a while. If you feel %2$s is helping your business to grow in any way, would you please help %2$s to grow by simply leaving a 5* review on the WordPress Forum?', 'ultimate-addons-for-contact-form-7' ),
+					__( ' <p>Hey %1$s 👋, You have been using <b>%2$s</b> for quite a while. If you feel %2$s is helping your business to grow in any way, would you please help %2$s to grow by simply leaving a review on the WordPress Forum?', 'ultimate-addons-for-contact-form-7' ),
 					esc_html( $current_user->display_name ),
 					'Ultra Addons for Contact Form 7'
 				) ); ?>
@@ -385,6 +390,10 @@ if ( ! function_exists( 'uacf7_review_notice_callback' ) ) {
 
 	function uacf7_review_notice_callback() {
 		check_ajax_referer( 'uacf7_review_notice_nonce', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( '', '', array( 'response' => 403 ) );
+		}
 
 		$status = isset( $_POST['status'] ) ? sanitize_text_field( wp_unslash( $_POST['status'] ) ) : '';
 		if ( $status == 'already' ) {
@@ -1085,15 +1094,12 @@ function uacf7_plugin_update_message( $plugin_data, $response ) {
 function uacf7_dismiss_booking_pro_notice() {
     check_ajax_referer('uacf7_admin_nonce', 'security');
 
-	$interval_days = get_option('uacf7_booking_pro_notice_interval_days', 30);
-	$allowed_intervals = array(30, 60, 90);
-
-	if (!in_array((int) $interval_days, $allowed_intervals, true)) {
-		$interval_days = 30;
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_send_json_error( null, 403 );
 	}
 
-	update_option('uacf7_booking_pro_notice_dismissed', true);
-	update_option('uacf7_booking_pro_notice_next_show_at', time() + ((int) $interval_days * DAY_IN_SECONDS));
+	// Dismissal is permanent: the notice never comes back once closed.
+	update_option( 'uacf7_booking_pro_notice_dismissed', 1, false );
 
     wp_send_json_success();
 }
@@ -1101,18 +1107,23 @@ function uacf7_dismiss_booking_pro_notice() {
 add_action('wp_ajax_uacf7_dismiss_booking_pro_notice', 'uacf7_dismiss_booking_pro_notice');
 
 function uacf7_booking_pro_admin_notice() {
-	$interval_days = (int) get_option('uacf7_booking_pro_notice_interval_days', 30);
-	$allowed_intervals = array(30, 60, 90);
-	if (!in_array($interval_days, $allowed_intervals, true)) {
-		$interval_days = 30;
+	if ( ! current_user_can( 'install_plugins' ) ) {
+		return;
 	}
 
-	// Keep legacy option in sync with the new cadence options.
-	update_option('uacf7_booking_pro_notice_interval_days', $interval_days);
-	update_option('uacf7_booking_pro_notice_next_show_at_days', $interval_days);
+	if ( get_option( 'uacf7_booking_pro_notice_dismissed' ) ) {
+		return;
+	}
 
-	$next_show_at = (int) get_option('uacf7_booking_pro_notice_next_show_at', 0);
-	if ($next_show_at > time()) {
+	// Respect a "show again later" date stored by older versions until it passes.
+	$next_show_at = (int) get_option( 'uacf7_booking_pro_notice_next_show_at', 0 );
+	if ( $next_show_at > time() ) {
+		return;
+	}
+
+	// Only on Ultra Addons / Contact Form 7 screens, never site-wide.
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || ! is_string( $screen->id ) || ( false === strpos( $screen->id, 'uacf7' ) && false === strpos( $screen->id, 'wpcf7' ) ) ) {
 		return;
 	}
 
@@ -1220,20 +1231,21 @@ function uacf7_booking_pro_admin_notice() {
 
     <div class="notice hydra-notice is-dismissible uacf7-booking-pro-notice" style="border-left-color: #b32d2e;">
 		<div class="notice-text" style="width: 70%;">
-			<strong style="display: block;">Hey <?php echo esc_html( wp_get_current_user()->display_name ); ?>! Want to enhance your Booking/Appointment Addon?</strong>
-			<p>HydraBooking: More than Booking Addon, with extra features for your convenience.</p>
+			<strong style="display: block;">
+				<?php
+				echo esc_html(
+					sprintf(
+						/* translators: %s: current user display name. */
+						__( 'Hey %s! Want to enhance your Booking/Appointment Addon?', 'ultimate-addons-for-contact-form-7' ),
+						wp_get_current_user()->display_name
+					)
+				);
+				?>
+			</strong>
+			<p><?php esc_html_e( 'HydraBooking: More than Booking Addon, with extra features for your convenience.', 'ultimate-addons-for-contact-form-7' ); ?></p>
 		</div>
 		<div class="notice-button" style="width: 30%;">
-			<p>
-				<span>
-				<img src="<?php echo esc_url( UACF7_URL ); ?>assets/img/person-1.png" alt="user">
-				<img src="<?php echo esc_url( UACF7_URL ); ?>assets/img/person-2.png" alt="person">
-				<img src="<?php echo esc_url( UACF7_URL ); ?>assets/img/person-3.png" alt="person">
-				</span>	
-				Loved by many
-			</p>
-
-			<a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=search&s=hydra+booking' ) ); ?>" class="hydra-button">Try Hydra Booking</a>
+			<a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=search&s=hydra+booking' ) ); ?>" class="hydra-button"><?php esc_html_e( 'Try Hydra Booking', 'ultimate-addons-for-contact-form-7' ); ?></a>
 		</div>
     </div>
 

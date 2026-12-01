@@ -1,0 +1,262 @@
+/**
+ * Pro feature information (free plugin).
+ * Loaded only on the All Addons page and Contact Form 7 screens,
+ * and only while the Pro plugin is not active.
+ *
+ * Palette follows the plugin's own admin UI:
+ *   primary #382673 (active tab, buttons) · text #3c434a · muted #87888b
+ *   section grey #f0f2f4 · Pro pink #f15a9e (addon "Pro" ribbon)
+ */
+
+/* ---------- Shared ---------- */
+
+.uacf7-pro-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 20px;
+	background-color: rgba(241, 90, 158, 0.1);
+	color: #f15a9e;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 16px;
+	letter-spacing: 0.4px;
+	text-transform: uppercase;
+	vertical-align: middle;
+}
+
+/* ---------- All Addons page: Pro cards ---------- */
+
+/* Same specificity chain as the core button rule, plus the extra class. */
+.uacf7-addons-settings-page .uacf7-addon-setting-content .uacf7-single-addon-cta .uacf7-single-addon-btn.uacf7-pro-read-more {
+	background-color: #382673;
+	color: #fff;
+}
+
+.uacf7-addons-settings-page .uacf7-addon-setting-content .uacf7-single-addon-cta .uacf7-single-addon-btn.uacf7-pro-read-more:hover,
+.uacf7-addons-settings-page .uacf7-addon-setting-content .uacf7-single-addon-cta .uacf7-single-addon-btn.uacf7-pro-read-more:focus {
+	background-color: #fff;
+	color: #382673;
+}
+
+/* Card opened from an "Enable in UACF7 Addons" button (?uacf7_focus=addon_id). */
+.uacf7-addons-settings-page .uacf7-addon-setting-content .uacf7-single-addon-setting.uacf7-addon-focus {
+	box-shadow: 0 0 0 2px #382673, 0 8px 24px rgba(56, 38, 115, 0.18);
+	transition: box-shadow 0.3s;
+}
+
+/* Sidebar install / activate links use the existing button look. */
+.uacf7-plugin-btn a.uacf7-plugin-button {
+	display: inline-block;
+	text-decoration: none;
+}
+
+/* ---------- Pro card (CF7 editor metabox + tag generator panels) ---------- */
+
+.uacf7-pro-card {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 20px 24px;
+	border: 1px solid #e5e1f0;
+	border-radius: 8px;
+	background-color: #fff;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(56, 38, 115, 0.06);
+	color: #3c434a;
+}
+
+.uacf7-pro-card .uacf7-pro-card-head {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 0 0 16px;
+	padding: 0 0 16px;
+	border-bottom: 1px solid #f0f2f4;
+}
+
+.uacf7-pro-card .uacf7-pro-card-icon {
+	display: flex;
+	flex: 0 0 40px;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 8px;
+	background-color: #f3f0fa;
+	color: #382673;
+	font-size: 17px;
+}
+
+.uacf7-pro-card .uacf7-pro-card-heading {
+	min-width: 0;
+}
+
+.uacf7-pro-card p.uacf7-pro-card-title {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	color: #1d2327;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+/* State pill next to the Pro badge (Pro installed but not usable yet). */
+.uacf7-pro-card .uacf7-pro-card-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 10px;
+	border: 1px solid #e5e1f0;
+	border-radius: 20px;
+	background-color: #f8f9fb;
+	color: #3c434a;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 16px;
+}
+
+.uacf7-pro-card .uacf7-pro-card-status::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background-color: #dba617;
+}
+
+.uacf7-pro-card--plugin-inactive .uacf7-pro-card-status::before,
+.uacf7-pro-card--license-inactive .uacf7-pro-card-status::before {
+	background-color: #d63638;
+}
+
+.uacf7-pro-card p.uacf7-pro-card-subtitle {
+	margin: 2px 0 0;
+	padding: 0;
+	color: #87888b;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+/* One feature per line, stacked from the left (metabox and tag generator). */
+.uacf7-pro-card ul.uacf7-pro-card-list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 10px;
+	margin: 0 0 20px;
+	padding: 0;
+	list-style: none;
+}
+
+.uacf7-pro-card ul.uacf7-pro-card-list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	color: #3c434a;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.uacf7-pro-card ul.uacf7-pro-card-list li i {
+	flex: 0 0 auto;
+	margin-top: 4px;
+	color: #382673;
+	font-size: 12px;
+}
+
+.uacf7-pro-card .uacf7-pro-card-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.uacf7-pro-card .uacf7-pro-card-actions a.uacf7-pro-card-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10px 18px;
+	border: 1px solid #382673;
+	border-radius: 4px;
+	box-shadow: none;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: 0.3s;
+}
+
+.uacf7-pro-card .uacf7-pro-card-actions a.uacf7-pro-card-btn--primary,
+.uacf7-pro-card .uacf7-pro-card-actions a.uacf7-pro-card-btn--primary:visited {
+	background-color: #382673;
+	color: #fff;
+}
+
+.uacf7-pro-card .uacf7-pro-card-actions a.uacf7-pro-card-btn--primary:hover,
+.uacf7-pro-card .uacf7-pro-card-actions a.uacf7-pro-card-btn--primary:focus {
+	background-color: #fff;
+	color: #382673;
+}
+
+.uacf7-pro-card .uacf7-pro-card-actions a.uacf7-pro-card-btn--outline,
+.uacf7-pro-card .uacf7-pro-card-actions a.uacf7-pro-card-btn--outline:visited {
+	background-color: #fff;
+	color: #382673;
+}
+
+.uacf7-pro-card .uacf7-pro-card-actions a.uacf7-pro-card-btn--outline:hover,
+.uacf7-pro-card .uacf7-pro-card-actions a.uacf7-pro-card-btn--outline:focus {
+	background-color: #382673;
+	color: #fff;
+}
+
+/* Metabox variant: sits at the end of the addon tab. */
+.uacf7-pro-card--metabox {
+	margin: 8px 0 4px;
+}
+
+/*
+ * Tag generator variant: the dialog's .control-box is a flex column and some
+ * hooks print the card between free fields, so `order` always places it
+ * after every free field, at the bottom of the panel.
+ */
+.tag-generator-panel .uacf7-pro-card--tag-generator {
+	order: 999;
+	align-self: stretch;
+	flex: 0 0 auto;
+	margin: 16px 0 24px;
+	padding: 18px 20px;
+}
+
+.tag-generator-panel .uacf7-pro-card--tag-generator .uacf7-pro-card-head {
+	margin-bottom: 14px;
+	padding-bottom: 14px;
+}
+
+.tag-generator-panel .uacf7-pro-card--tag-generator .uacf7-pro-card-icon {
+	flex-basis: 36px;
+	width: 36px;
+	height: 36px;
+	font-size: 15px;
+}
+
+.tag-generator-panel .uacf7-pro-card--tag-generator p.uacf7-pro-card-title {
+	font-size: 15px;
+}
+
+.tag-generator-panel .uacf7-pro-card--tag-generator ul.uacf7-pro-card-list {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.tag-generator-panel .uacf7-pro-card--tag-generator ul.uacf7-pro-card-list li {
+	font-size: 13px;
+}
+
+.tag-generator-panel .uacf7-pro-card--tag-generator .uacf7-pro-card-actions a.uacf7-pro-card-btn {
+	padding: 8px 14px;
+	font-size: 13px;
+}
