@@ -26,6 +26,30 @@ if ( file_exists( UACF7_PATH . 'inc/class-uacf7-pro-upsell.php' ) ) {
 	require_once UACF7_PATH . 'inc/class-uacf7-pro-upsell.php';
 }
 
+if ( ! function_exists( 'uacf7_pro_template_message' ) ) {
+	/**
+	 * Text placed in the form editor when a Pro-only AI form template is
+	 * chosen without the Pro plugin. Plain text, because it goes into the
+	 * CF7 form template textarea.
+	 *
+	 * Kept here (not in class-uacf7-pro-upsell.php) so the AI Form Generator
+	 * keeps working even if the upsell class is not loaded.
+	 *
+	 * @param string $addon_name Name of the Pro addon the template needs.
+	 * @return string
+	 */
+	function uacf7_pro_template_message( $addon_name ) {
+		return esc_html(
+			sprintf(
+				/* translators: 1: Pro addon name, 2: Pro website URL. */
+				__( 'This form template uses the "%1$s" addon, which is available in Ultra Addons for Contact Form 7 Pro. Learn more: %2$s', 'ultimate-addons-for-contact-form-7' ),
+				$addon_name,
+				'https://cf7addons.com/pricing/'
+			)
+		);
+	}
+}
+
 
 
 // Import export
