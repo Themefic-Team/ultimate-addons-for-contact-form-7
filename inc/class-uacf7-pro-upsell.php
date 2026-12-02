@@ -137,8 +137,13 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 		}
 
 		/**
-		 * Show a Pro card for this addon in the CF7 editor (metabox / tag generator)?
-		 * True in every state except "active" (then Pro shows the real fields).
+		 * Show a notice for this addon in the CF7 editor (metabox / tag generator)?
+		 *
+		 * - not_installed / plugin_inactive: yes, the same feature notice at the
+		 *                                    bottom (Pro is not running either way).
+		 * - license_inactive/addon_disabled: yes, status notice at the top
+		 *                                    (Pro shows its own "(Pro)" labelled fields).
+		 * - active:                          no, Pro shows the real fields.
 		 *
 		 * @param string $addon_id
 		 * @return bool
@@ -146,6 +151,18 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 		public static function can_show_card($addon_id)
 		{
 			return current_user_can('manage_options') && self::STATE_ACTIVE !== self::pro_state($addon_id);
+		}
+
+		/**
+		 * Is Pro active but this addon not usable yet (license inactive / addon off)?
+		 *
+		 * @param string $addon_id
+		 * @return bool
+		 */
+		public static function is_pro_pending($addon_id)
+		{
+			$state = self::pro_state($addon_id);
+			return self::STATE_LICENSE_INACTIVE === $state || self::STATE_ADDON_DISABLED === $state;
 		}
 
 		/**
@@ -486,7 +503,6 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 					'image_url'          => UACF7_URL . 'assets/admin/images/addons/' . $addon['image'],
 					'demo_link'          => $addon['demo_link'],
 					'documentation_link' => $addon['documentation_link'],
-					'read_more_link'     => self::pro_url('all_addons_read_more', $addon['id']),
 					'section'            => $addon['section'],
 					'default'            => false,
 					'uacf7_pro_promo'    => true,
@@ -566,6 +582,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'redirection'     => array(
 					'addon'    => 'uacf7_enable_redirection_pro',
 					'title'    => __('Redirection Pro', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re offering advanced redirection features like <strong>conditional redirects</strong> based on the user\'s answers, <strong>WhatsApp integration</strong>, and passing <strong>form field values</strong> to the redirect URL, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Conditional redirect: send users to different pages based on their answers.', 'ultimate-addons-for-contact-form-7'),
 						__('WhatsApp integration: send submitted values directly to a WhatsApp chat.', 'ultimate-addons-for-contact-form-7'),
@@ -575,6 +592,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'conditional'     => array(
 					'addon'    => 'uacf7_enable_conditional_field_pro',
 					'title'    => __('Conditional Field (Pro)', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re offering advanced conditional logic features like conditions based on <strong>Range Slider</strong>, <strong>Star Rating</strong> and <strong>Country Dropdown</strong> fields, and showing or hiding fields based on the visitor\'s <strong>IP geolocation</strong>, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Advanced conditions based on Range Slider, Star Rating and Country Dropdown fields.', 'ultimate-addons-for-contact-form-7'),
 						__('Show or hide fields based on the visitor\'s IP geolocation.', 'ultimate-addons-for-contact-form-7'),
@@ -583,6 +601,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'styler'          => array(
 					'addon'    => 'uacf7_enable_uacf7style_global',
 					'title'    => __('Form Styler (Global)', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re also offering a <strong>global form styler</strong> that lets you style <strong>all your forms</strong> from one central panel, <strong>without any CSS code</strong>, in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Style all your forms from one central panel, without any CSS code.', 'ultimate-addons-for-contact-form-7'),
 					),
@@ -590,6 +609,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'placeholder'     => array(
 					'addon'    => 'uacf7_enable_uacf7style_global',
 					'title'    => __('Form Styler (Global)', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re also offering a <strong>global form styler</strong> that lets you style <strong>placeholders</strong> and every other field of <strong>all your forms</strong> from one central panel, in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Style placeholders and every other field of all your forms from one central panel.', 'ultimate-addons-for-contact-form-7'),
 					),
@@ -597,6 +617,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'multistep'       => array(
 					'addon'    => 'uacf7_enable_multistep_pro',
 					'title'    => __('Multi-step Form (Pro)', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re offering advanced multi-step features like <strong>pre-designed skins</strong>, custom <strong>next and previous button</strong> text for each step, <strong>step icons, images and descriptions</strong> in the progress bar, and <strong>automatic scrolling</strong> between steps, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Premium pre-designed skins for multi-step forms.', 'ultimate-addons-for-contact-form-7'),
 						__('Custom next and previous button text for each step.', 'ultimate-addons-for-contact-form-7'),
@@ -607,6 +628,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'mailchimp'       => array(
 					'addon'    => 'uacf7_enable_mailchimp_pro',
 					'title'    => __('Mailchimp Pro', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re offering advanced Mailchimp features like a <strong>GDPR consent checkbox</strong> before subscribing and mapping form fields to <strong>custom Mailchimp audience fields</strong>, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('GDPR consent / acceptance checkbox before subscribing.', 'ultimate-addons-for-contact-form-7'),
 						__('Map form fields to custom Mailchimp audience fields.', 'ultimate-addons-for-contact-form-7'),
@@ -615,6 +637,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'pdf_generator'   => array(
 					'addon'    => 'uacf7_enable_pdf_generator_field_pro',
 					'title'    => __('PDF Generate Pro', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re also offering a feature that lets visitors <strong>download a PDF</strong> of their submission <strong>right after submitting</strong> the form, in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Let visitors download a PDF of their submission right after submitting the form.', 'ultimate-addons-for-contact-form-7'),
 					),
@@ -622,6 +645,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'range_slider'    => array(
 					'addon'    => 'uacf7_enable_range_slider_pro',
 					'title'    => __('Range Slider (Pro)', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re offering advanced range slider features like <strong>3 pre-built slider layouts</strong>, a custom <strong>range label</strong> and <strong>separator</strong>, and <strong>minimum and maximum labels</strong>, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('3 premium pre-built slider layouts.', 'ultimate-addons-for-contact-form-7'),
 						__('Custom range label, separator and minimum / maximum labels.', 'ultimate-addons-for-contact-form-7'),
@@ -630,6 +654,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'spam_protection' => array(
 					'addon'    => 'uacf7_enable_spam_protection_pro',
 					'title'    => __('Spam Protection (Pro)', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re offering advanced spam protection features like <strong>submission rate limits</strong>, <strong>cooldown timers</strong>, <strong>blocking specific email addresses</strong>, and <strong>Google reCAPTCHA</strong> integration, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Submission rate limits and cooldown timers to stop bots.', 'ultimate-addons-for-contact-form-7'),
 						__('Block submissions from specific email addresses.', 'ultimate-addons-for-contact-form-7'),
@@ -639,6 +664,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'Web_hook'        => array(
 					'addon'    => 'uacf7_enable_webhook_pro',
 					'title'    => __('Pabbly/Zapier (Webhook) Pro', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re offering advanced webhook features like <strong>conditional logic</strong> to send data only when your conditions match, and a <strong>custom payload and headers</strong> for <strong>Zapier, Pabbly, Make</strong> and any external API, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Conditional logic: send data only when your conditions match.', 'ultimate-addons-for-contact-form-7'),
 						__('Custom payload and headers for Zapier, Pabbly, Make and any external API.', 'ultimate-addons-for-contact-form-7'),
@@ -647,6 +673,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'telegram'        => array(
 					'addon'    => 'uacf7_enable_slack_integration',
 					'title'    => __('More notification channels in Pro', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re also offering more notification channels like <strong>Slack</strong> alerts, and <strong>SMS and WhatsApp</strong> notifications through <strong>Twilio</strong> on every submission, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Slack integration: get submission alerts in your Slack channels.', 'ultimate-addons-for-contact-form-7'),
 						__('Twilio integration: SMS and WhatsApp notifications on submission.', 'ultimate-addons-for-contact-form-7'),
@@ -663,8 +690,11 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 		}
 
 		/**
-		 * Append a display-only Pro notice to the end of each related metabox tab.
-		 * The tab's own icon (from the metabox tab list) is reused in the card.
+		 * Add a display-only notice to each related metabox tab.
+		 *
+		 * - Free only: feature notice at the end of the tab.
+		 * - Pro active, addon not usable: status notice at the top of the tab;
+		 *   Pro's own "(Pro)" labelled fields stay in place below it.
 		 */
 		public function append_metabox_pro_notices($sections, $post_id)
 		{
@@ -679,69 +709,60 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 					continue;
 				}
 
-				// Pro addon is on: Pro shows its real fields, no card.
 				if (! self::can_show_card($features[$section_key]['addon'])) {
 					continue;
 				}
 
-				// While the Pro addon is not usable, Pro adds its options as locked (`is_pro`)
-				// fields. Hide them and explain everything in one card at the bottom instead.
-				$sections[$section_key]['fields'] = self::remove_locked_fields($section['fields']);
-
-				$sections[$section_key]['fields']['uacf7_pro_notice'] = array(
+				$notice_field = array(
 					'id'       => 'uacf7_pro_notice',
 					'type'     => 'callback',
 					'function' => array(__CLASS__, 'render_metabox_notice'),
 					'argument' => array(
 						'section' => $section_key,
-						'icon'    => isset($section['icon']) ? $section['icon'] : '',
 					),
 				);
+
+				if (self::is_pro_pending($features[$section_key]['addon'])) {
+					$sections[$section_key]['fields'] = self::insert_after_intro($section['fields'], 'uacf7_pro_notice', $notice_field);
+				} else {
+					$sections[$section_key]['fields']['uacf7_pro_notice'] = $notice_field;
+				}
 			}
 
 			return $sections;
 		}
 
 		/**
-		 * Drop locked Pro fields (`is_pro` => true) and locked Pro choices inside
-		 * select / image-select fields, so no disabled controls are shown.
+		 * Insert a field right after the tab's intro (its leading heading and
+		 * documentation notice fields), i.e. above the first real setting.
 		 *
-		 * @param array $fields
+		 * @param array  $fields
+		 * @param string $key
+		 * @param array  $field
 		 * @return array
 		 */
-		public static function remove_locked_fields($fields)
+		public static function insert_after_intro($fields, $key, $field)
 		{
-			foreach ($fields as $key => $field) {
-				if (! is_array($field)) {
-					continue;
+			$position = 0;
+			foreach ($fields as $existing) {
+				$type = is_array($existing) && isset($existing['type']) ? $existing['type'] : '';
+				if ('heading' !== $type && 'notice' !== $type) {
+					break;
 				}
-
-				if (! empty($field['is_pro'])) {
-					unset($fields[$key]);
-					continue;
-				}
-
-				if (! empty($field['options']) && is_array($field['options'])) {
-					foreach ($field['options'] as $opt_key => $opt) {
-						if (is_array($opt) && ! empty($opt['is_pro'])) {
-							unset($fields[$key]['options'][$opt_key]);
-						}
-					}
-				}
+				$position++;
 			}
 
-			return $fields;
+			return array_slice($fields, 0, $position, true) + array($key => $field) + array_slice($fields, $position, null, true);
 		}
 
 		/**
-		 * Render the Pro card for one metabox tab.
+		 * Render the notice for one metabox tab.
 		 *
-		 * @param array|string $args Section key, or array( 'section' => ..., 'icon' => ... ).
+		 * @param array|string $args Section key, or array( 'section' => ... ).
 		 */
 		public static function render_metabox_notice($args)
 		{
 			$section_key = is_array($args) ? (isset($args['section']) ? $args['section'] : '') : $args;
-			$icon        = is_array($args) && ! empty($args['icon']) ? $args['icon'] : 'fa-solid fa-circle-info';
 			$features    = self::metabox_features();
 
 			if (empty($features[$section_key])) {
@@ -752,49 +773,32 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 
 			echo self::card_html( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped inside card_html().
 				array(
-					'title'    => $notice['title'],
-					'features' => $notice['features'],
-					'addon'    => $notice['addon'],
-					'icon'     => $icon,
-					'medium'   => 'metabox_' . strtolower($section_key),
-					'variant'  => 'metabox',
+					'title'       => $notice['title'],
+					'description' => isset($notice['description']) ? $notice['description'] : '',
+					'features'    => $notice['features'],
+					'addon'       => $notice['addon'],
+					'variant'     => 'metabox',
 				)
 			);
 		}
 
 		/*
 		|--------------------------------------------------------------------------
-		| Shared Pro card
+		| Shared notice
 		|--------------------------------------------------------------------------
 		*/
 
 		/**
-		 * Demo link of a catalog addon.
-		 *
-		 * @param string $addon_id
-		 * @return string
-		 */
-		public static function demo_link($addon_id)
-		{
-			foreach (self::pro_addons() as $addon) {
-				if ($addon['id'] === $addon_id) {
-					return $addon['demo_link'];
-				}
-			}
-			return '';
-		}
-
-		/**
-		 * One card design for the CF7 editor metabox and the tag generator panels.
-		 * Uses the plugin's own palette and Font Awesome icons; no form controls.
+		 * Notice markup for the CF7 editor metabox and the tag generator panels,
+		 * chosen by the Pro state of the addon ('' when nothing should show).
 		 *
 		 * @param array $args {
-		 *     @type string   $title    Pro addon name.
-		 *     @type string[] $features Pro-only options.
-		 *     @type string   $addon    Catalog id (tracking + demo link).
-		 *     @type string   $icon     Font Awesome classes.
-		 *     @type string   $medium   utm_medium for the links.
-		 *     @type string   $variant  'metabox' or 'tag-generator'.
+		 *     @type string   $title       Pro addon name (fallback label).
+		 *     @type string   $description One sentence; may contain <strong>.
+		 *     @type string[] $features    Fallback text when no description.
+		 *     @type string   $addon       Pro addon option key.
+		 *     @type string   $variant     'metabox' or 'tag-generator'.
+		 *     @type string   $state       Optional state override (tests).
 		 * }
 		 * @return string
 		 */
@@ -803,113 +807,97 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 			$args = wp_parse_args(
 				$args,
 				array(
-					'title'    => '',
-					'features' => array(),
-					'addon'    => '',
-					'icon'     => 'fa-solid fa-circle-info',
-					'medium'   => 'pro_card',
-					'variant'  => 'metabox',
-					'state'    => '',
+					'title'       => '',
+					'description' => '',
+					'features'    => array(),
+					'addon'       => '',
+					'variant'     => 'metabox',
+					'state'       => '',
 				)
 			);
 
 			$state = '' !== $args['state'] ? $args['state'] : self::pro_state($args['addon']);
-			if (self::STATE_ACTIVE === $state) {
+
+			switch ($state) {
+				case self::STATE_NOT_INSTALLED:
+				case self::STATE_PLUGIN_INACTIVE:
+					// Pro not running (not installed, or installed but not activated):
+					// small feature notice, no heading, no links.
+					return self::notice_html($args);
+
+				case self::STATE_LICENSE_INACTIVE:
+				case self::STATE_ADDON_DISABLED:
+					// Pro active: status notice at the top; Pro shows its "(Pro)" labelled fields.
+					return self::status_notice_html($state, $args);
+
+				default:
+					// active: Pro shows the real fields.
+					return '';
+			}
+		}
+
+		/**
+		 * Small information notice shown while only the free plugin is installed:
+		 * a promotional (bullhorn) icon and one plain sentence about the feature.
+		 * No heading, no badge, no buttons and no links.
+		 *
+		 * @param array $args card_html() arguments.
+		 * @return string
+		 */
+		public static function notice_html($args)
+		{
+			$text = '' !== $args['description'] ? $args['description'] : implode(' ', (array) $args['features']);
+			if ('' === trim($text)) {
 				return '';
 			}
 
-			$cta  = self::card_cta($state, $args);
-			$demo = self::demo_link($args['addon']);
-
 			ob_start();
 ?>
-			<div class="uacf7-pro-card uacf7-pro-card--<?php echo esc_attr($args['variant']); ?> uacf7-pro-card--<?php echo esc_attr(str_replace('_', '-', $state)); ?>">
-				<div class="uacf7-pro-card-head">
-					<span class="uacf7-pro-card-icon" aria-hidden="true"><i class="<?php echo esc_attr($args['icon']); ?>"></i></span>
-					<div class="uacf7-pro-card-heading">
-						<p class="uacf7-pro-card-title">
-							<?php echo esc_html($args['title']); ?>
-							<span class="uacf7-pro-badge"><?php esc_html_e('Pro', 'ultimate-addons-for-contact-form-7'); ?></span>
-							<?php if ('' !== $cta['status']) : ?>
-								<span class="uacf7-pro-card-status"><?php echo esc_html($cta['status']); ?></span>
-							<?php endif; ?>
-						</p>
-						<p class="uacf7-pro-card-subtitle"><?php echo esc_html($cta['subtitle']); ?></p>
-					</div>
-				</div>
-				<ul class="uacf7-pro-card-list">
-					<?php foreach ((array) $args['features'] as $feature) : ?>
-						<li><i class="fa-solid fa-check" aria-hidden="true"></i><span><?php echo esc_html($feature); ?></span></li>
-					<?php endforeach; ?>
-				</ul>
-				<div class="uacf7-pro-card-actions">
-					<?php if ('' !== $cta['url']) : ?>
-						<a class="uacf7-pro-card-btn uacf7-pro-card-btn--primary" href="<?php echo esc_url($cta['url']); ?>" target="_blank" rel="noopener noreferrer">
-							<?php echo esc_html($cta['label']); ?>
-						</a>
-					<?php endif; ?>
-					<?php if ($demo) : ?>
-						<a class="uacf7-pro-card-btn uacf7-pro-card-btn--outline" href="<?php echo esc_url(uacf7_utm_generator($demo, array('utm_medium' => $args['medium'] . '_demo'))); ?>" target="_blank" rel="noopener noreferrer">
-							<?php esc_html_e('View Demo', 'ultimate-addons-for-contact-form-7'); ?>
-						</a>
-					<?php endif; ?>
-				</div>
+			<div class="uacf7-pro-notice uacf7-pro-notice--<?php echo esc_attr($args['variant']); ?>">
+				<span class="uacf7-pro-notice-icon" aria-hidden="true"><i class="fa-solid fa-bullhorn"></i></span>
+				<p class="uacf7-pro-notice-text"><?php echo wp_kses($text, array('strong' => array())); ?></p>
 			</div>
 <?php
 			return ob_get_clean();
 		}
 
 		/**
-		 * Status pill, subtitle and main button for a card, by state.
-		 * Buttons open in a new tab so unsaved form edits are never lost.
+		 * Status notice shown at the top while the Pro plugin is active but this
+		 * addon cannot be used yet (license inactive, or the addon is turned off).
+		 * The link opens in a new tab so unsaved form edits are never lost.
 		 *
-		 * @param string $state
+		 * @param string $state STATE_LICENSE_INACTIVE or STATE_ADDON_DISABLED.
 		 * @param array  $args  card_html() arguments.
-		 * @return array { status, subtitle, label, url }
+		 * @return string
 		 */
-		public static function card_cta($state, $args)
+		public static function status_notice_html($state, $args)
 		{
-			switch ($state) {
-				case self::STATE_PLUGIN_INACTIVE:
-					$url = current_user_can('activate_plugin', self::PRO_PLUGIN_FILE)
-						? wp_nonce_url(self_admin_url('plugins.php?action=activate&plugin=' . rawurlencode(self::PRO_PLUGIN_FILE)), 'activate-plugin_' . self::PRO_PLUGIN_FILE)
-						: self_admin_url('plugins.php');
-					return array(
-						'status'   => __('Not activated', 'ultimate-addons-for-contact-form-7'),
-						'subtitle' => __('Ultra Addons for Contact Form 7 Pro is installed but not activated. Activate it to use these options.', 'ultimate-addons-for-contact-form-7'),
-						'label'    => __('Activate Pro', 'ultimate-addons-for-contact-form-7'),
-						'url'      => $url,
-					);
-
-				case self::STATE_LICENSE_INACTIVE:
-					return array(
-						'status'   => __('License inactive', 'ultimate-addons-for-contact-form-7'),
-						'subtitle' => __('Pro is installed. Activate your Pro license to use these options.', 'ultimate-addons-for-contact-form-7'),
-						'label'    => __('Activate License', 'ultimate-addons-for-contact-form-7'),
-						'url'      => admin_url('admin.php?page=uacf7_license_info'),
-					);
-
-				case self::STATE_ADDON_DISABLED:
-					$label = self::addon_label($args['addon']);
-					return array(
-						'status'   => __('Installed · Not enabled', 'ultimate-addons-for-contact-form-7'),
-						'subtitle' => sprintf(
-							/* translators: %s: Pro addon name. */
-							__('This Pro feature is installed. Turn on "%s" from UACF7 Addons to use these options.', 'ultimate-addons-for-contact-form-7'),
-							'' !== $label ? $label : $args['title']
-						),
-						'label'    => __('Enable in UACF7 Addons', 'ultimate-addons-for-contact-form-7'),
-						'url'      => add_query_arg('uacf7_focus', rawurlencode($args['addon']), admin_url('admin.php?page=uacf7_addons')),
-					);
-
-				default:
-					return array(
-						'status'   => '',
-						'subtitle' => __('These options are available in the Pro version.', 'ultimate-addons-for-contact-form-7'),
-						'label'    => __('Explore Pro', 'ultimate-addons-for-contact-form-7'),
-						'url'      => self::pro_url($args['medium'], $args['addon']),
-					);
+			if (self::STATE_LICENSE_INACTIVE === $state) {
+				$message = __('<strong>Ultra Addons for Contact Form 7 Pro</strong> is installed and active, but your license is not activated yet. Activate your license to get access to all of these features.', 'ultimate-addons-for-contact-form-7');
+				$url     = admin_url('admin.php?page=uacf7_license_info');
+				$link    = __('Activate License', 'ultimate-addons-for-contact-form-7');
+			} else {
+				$label   = self::addon_label($args['addon']);
+				$message = sprintf(
+					/* translators: %s: Pro addon name. */
+					__('<strong>Ultra Addons for Contact Form 7 Pro</strong> is installed and active, but the <strong>%s</strong> addon is not enabled. Enable it to get access to all of its features below.', 'ultimate-addons-for-contact-form-7'),
+					esc_html('' !== $label ? $label : $args['title'])
+				);
+				$url     = add_query_arg('uacf7_focus', rawurlencode($args['addon']), admin_url('admin.php?page=uacf7_addons'));
+				$link    = __('Enable in UACF7 Addons', 'ultimate-addons-for-contact-form-7');
 			}
+
+			ob_start();
+?>
+			<div class="uacf7-pro-notice uacf7-pro-notice--status uacf7-pro-notice--<?php echo esc_attr($args['variant']); ?>">
+				<span class="uacf7-pro-notice-icon" aria-hidden="true"><i class="fa-solid fa-info"></i></span>
+				<p class="uacf7-pro-notice-text">
+					<?php echo wp_kses($message, array('strong' => array())); ?>
+					<a class="uacf7-pro-notice-link" href="<?php echo esc_url($url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($link); ?> &rarr;</a>
+				</p>
+			</div>
+<?php
+			return ob_get_clean();
 		}
 
 		/*
@@ -930,6 +918,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 					'addon'    => 'uacf7_enable_field_column_pro',
 					'icon'     => 'fa-solid fa-table-columns',
 					'title'    => __('Column - Custom Width', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re offering advanced column features like <strong>custom column widths</strong> in percent (e.g. 12%, 27% and 61%) and <strong>as many columns in a row</strong> as you need, in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Custom column widths in percent, e.g. 12%, 27% and 61%', 'ultimate-addons-for-contact-form-7'),
 						__('Add as many columns to a row as you need with "+ Add Column"', 'ultimate-addons-for-contact-form-7'),
@@ -940,6 +929,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 					'addon'    => 'uacf7_enable_range_slider_pro',
 					'icon'     => 'fa-solid fa-sliders',
 					'title'    => __('Range Slider (Pro)', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re offering advanced range slider features like <strong>3 pre-built slider layouts</strong>, a custom <strong>range label</strong> and <strong>separator</strong>, and <strong>minimum and maximum labels</strong>, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Range Slider Style: 3 premium pre-built layouts', 'ultimate-addons-for-contact-form-7'),
 						__('Range Label', 'ultimate-addons-for-contact-form-7'),
@@ -951,6 +941,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 					'addon'    => 'uacf7_enable_ip_geo_fields',
 					'icon'     => 'fa-solid fa-earth-americas',
 					'title'    => __('IP Geo Fields', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re offering advanced location features like detecting the visitor\'s country from their <strong>IP address</strong>, dynamic <strong>Country, State and City</strong> selection, showing <strong>specific countries</strong> only, a <strong>default country</strong>, and auto-generated <strong>City, State and Zip Code</strong> fields, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Auto complete: detect the visitor\'s country from their IP address', 'ultimate-addons-for-contact-form-7'),
 						__('Dynamic selection: populate Countries, States and Cities', 'ultimate-addons-for-contact-form-7'),
@@ -963,6 +954,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 					'addon'    => 'uacf7_enable_product_dropdown_pro',
 					'icon'     => 'fa-solid fa-cart-shopping',
 					'title'    => __('WooCommerce Product Dropdown (Pro)', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re offering advanced product dropdown features like <strong>multiple product selection</strong>, the <strong>total price</strong> of selected products, showing products by <strong>ID, category or tag</strong>, custom <strong>product order</strong>, and a <strong>grid layout</strong> with thumbnails, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Multiple product selection', 'ultimate-addons-for-contact-form-7'),
 						__('Display the total price of selected products', 'ultimate-addons-for-contact-form-7'),
@@ -975,6 +967,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 					'addon'    => 'uacf7_enable_star_rating_pro',
 					'icon'     => 'fa-solid fa-star',
 					'title'    => __('Star Rating Field (Pro)', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('We\'re offering advanced star rating features like <strong>5 built-in rating styles</strong> and any <strong>Font Awesome icon</strong> as the rating icon, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Star Rating Style: 5 built-in rating styles', 'ultimate-addons-for-contact-form-7'),
 						__('Icon Class: use any Font Awesome icon as the rating icon', 'ultimate-addons-for-contact-form-7'),
@@ -1006,8 +999,9 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 
 			return self::card_html(
 				array(
-					'title'    => $panels[$panel]['title'],
-					'features' => $panels[$panel]['features'],
+					'title'       => $panels[$panel]['title'],
+					'description' => isset($panels[$panel]['description']) ? $panels[$panel]['description'] : '',
+					'features'    => $panels[$panel]['features'],
 					'addon'    => $panels[$panel]['addon'],
 					'icon'     => $panels[$panel]['icon'],
 					'medium'   => 'tag_generator',
