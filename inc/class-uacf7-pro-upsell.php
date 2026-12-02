@@ -22,7 +22,7 @@ if ( ! class_exists( 'UACF7_Pro_Upsell' ) ) {
 	class UACF7_Pro_Upsell {
 
 		/**
-		 * Pricing page used by every "Read More" / "Explore Pro" button.
+		 * Pricing page used by every "Explore Now" / "Explore Pro" button.
 		 */
 		const PRICING_URL = 'https://cf7addons.com/pricing/';
 

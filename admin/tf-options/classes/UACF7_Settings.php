@@ -454,7 +454,7 @@ if ( ! class_exists( 'UACF7_Settings' ) ) {
 												target="_blank"
 												rel="noopener noreferrer"
 												class="uacf7-single-addon-btn uacf7-pro-read-more">
-												<?php esc_html_e( 'Read More', 'ultimate-addons-for-contact-form-7' ) ?>
+												<?php esc_html_e( 'Explore Now', 'ultimate-addons-for-contact-form-7' ) ?>
 											</a>
 
 											<?php else : ?>
