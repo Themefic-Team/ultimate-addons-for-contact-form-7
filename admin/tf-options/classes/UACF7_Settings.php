@@ -547,7 +547,7 @@ if ( ! class_exists( 'UACF7_Settings' ) ) {
 
 							<div class="uacf7-quote-content">
 								<h3><?php echo esc_html__( 'White Label WordPress Development & Design Services', 'ultimate-addons-for-contact-form-7' ); ?></h3>
-								<p><?php echo esc_html__( 'Need something built, fixed, or improved? We\'ve got you covered. Starting at $25/hour only.', 'ultimate-addons-for-contact-form-7' ); ?></p>
+								<p><?php echo esc_html__( 'Need a hand building, fixing, or leveling up your project? We\'re here to take the stress off your plate and get it done right.', 'ultimate-addons-for-contact-form-7' ); ?></p>
 
 								<ul class="uacf7-customization-services">
 									<li><?php echo esc_html__( 'Custom plugin & theme development', 'ultimate-addons-for-contact-form-7' ); ?></li>

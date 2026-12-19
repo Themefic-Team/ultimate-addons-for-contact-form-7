@@ -582,7 +582,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'redirection'     => array(
 					'addon'    => 'uacf7_enable_redirection_pro',
 					'title'    => __('Redirection Pro', 'ultimate-addons-for-contact-form-7'),
-					'description' => __('We\'re offering advanced redirection features like <strong>conditional redirects</strong> based on the user\'s answers, <strong>WhatsApp integration</strong>, and passing <strong>form field values</strong> to the redirect URL, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('Get advanced redirection features like <strong>conditional redirects</strong> based on the user\'s answers, <strong>WhatsApp integration</strong>, and passing <strong>form field values</strong> to the redirect URL, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Conditional redirect: send users to different pages based on their answers.', 'ultimate-addons-for-contact-form-7'),
 						__('WhatsApp integration: send submitted values directly to a WhatsApp chat.', 'ultimate-addons-for-contact-form-7'),
@@ -592,7 +592,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'conditional'     => array(
 					'addon'    => 'uacf7_enable_conditional_field_pro',
 					'title'    => __('Conditional Field (Pro)', 'ultimate-addons-for-contact-form-7'),
-					'description' => __('We\'re offering advanced conditional logic features like conditions based on <strong>Range Slider</strong>, <strong>Star Rating</strong> and <strong>Country Dropdown</strong> fields, and showing or hiding fields based on the visitor\'s <strong>IP geolocation</strong>, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('Get advanced conditional logic features like conditions based on <strong>Range Slider</strong>, <strong>Star Rating</strong> and <strong>Country Dropdown</strong> fields, and showing or hiding fields based on the visitor\'s <strong>IP geolocation</strong>, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Advanced conditions based on Range Slider, Star Rating and Country Dropdown fields.', 'ultimate-addons-for-contact-form-7'),
 						__('Show or hide fields based on the visitor\'s IP geolocation.', 'ultimate-addons-for-contact-form-7'),
@@ -617,7 +617,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'multistep'       => array(
 					'addon'    => 'uacf7_enable_multistep_pro',
 					'title'    => __('Multi-step Form (Pro)', 'ultimate-addons-for-contact-form-7'),
-					'description' => __('We\'re offering advanced multi-step features like <strong>pre-designed skins</strong>, custom <strong>next and previous button</strong> text for each step, <strong>step icons, images and descriptions</strong> in the progress bar, and <strong>automatic scrolling</strong> between steps, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('Get advanced multi-step features like <strong>pre-designed skins</strong>, custom <strong>next and previous button</strong> text for each step, <strong>step icons, images and descriptions</strong> in the progress bar, and <strong>automatic scrolling</strong> between steps, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Premium pre-designed skins for multi-step forms.', 'ultimate-addons-for-contact-form-7'),
 						__('Custom next and previous button text for each step.', 'ultimate-addons-for-contact-form-7'),
@@ -628,7 +628,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'mailchimp'       => array(
 					'addon'    => 'uacf7_enable_mailchimp_pro',
 					'title'    => __('Mailchimp Pro', 'ultimate-addons-for-contact-form-7'),
-					'description' => __('We\'re offering advanced Mailchimp features like a <strong>GDPR consent checkbox</strong> before subscribing and mapping form fields to <strong>custom Mailchimp audience fields</strong>, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('Get advanced Mailchimp features like a <strong>GDPR consent checkbox</strong> before subscribing and mapping form fields to <strong>custom Mailchimp audience fields</strong>, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('GDPR consent / acceptance checkbox before subscribing.', 'ultimate-addons-for-contact-form-7'),
 						__('Map form fields to custom Mailchimp audience fields.', 'ultimate-addons-for-contact-form-7'),
@@ -645,7 +645,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'range_slider'    => array(
 					'addon'    => 'uacf7_enable_range_slider_pro',
 					'title'    => __('Range Slider (Pro)', 'ultimate-addons-for-contact-form-7'),
-					'description' => __('We\'re offering advanced range slider features like <strong>3 pre-built slider layouts</strong>, a custom <strong>range label</strong> and <strong>separator</strong>, and <strong>minimum and maximum labels</strong>, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('Get advanced range slider features like <strong>3 pre-built slider layouts</strong>, a custom <strong>range label</strong> and <strong>separator</strong>, and <strong>minimum and maximum labels</strong>, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('3 premium pre-built slider layouts.', 'ultimate-addons-for-contact-form-7'),
 						__('Custom range label, separator and minimum / maximum labels.', 'ultimate-addons-for-contact-form-7'),
@@ -654,7 +654,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'spam_protection' => array(
 					'addon'    => 'uacf7_enable_spam_protection_pro',
 					'title'    => __('Spam Protection (Pro)', 'ultimate-addons-for-contact-form-7'),
-					'description' => __('We\'re offering advanced spam protection features like <strong>submission rate limits</strong>, <strong>cooldown timers</strong>, <strong>blocking specific email addresses</strong>, and <strong>Google reCAPTCHA</strong> integration, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('Get advanced spam protection features like <strong>submission rate limits</strong>, <strong>cooldown timers</strong>, <strong>blocking specific email addresses</strong>, and <strong>Google reCAPTCHA</strong> integration, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Submission rate limits and cooldown timers to stop bots.', 'ultimate-addons-for-contact-form-7'),
 						__('Block submissions from specific email addresses.', 'ultimate-addons-for-contact-form-7'),
@@ -664,7 +664,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 				'Web_hook'        => array(
 					'addon'    => 'uacf7_enable_webhook_pro',
 					'title'    => __('Pabbly/Zapier (Webhook) Pro', 'ultimate-addons-for-contact-form-7'),
-					'description' => __('We\'re offering advanced webhook features like <strong>conditional logic</strong> to send data only when your conditions match, and a <strong>custom payload and headers</strong> for <strong>Zapier, Pabbly, Make</strong> and any external API, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('Get advanced webhook features like <strong>conditional logic</strong> to send data only when your conditions match, and a <strong>custom payload and headers</strong> for <strong>Zapier, Pabbly, Make</strong> and any external API, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Conditional logic: send data only when your conditions match.', 'ultimate-addons-for-contact-form-7'),
 						__('Custom payload and headers for Zapier, Pabbly, Make and any external API.', 'ultimate-addons-for-contact-form-7'),
@@ -918,7 +918,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 					'addon'    => 'uacf7_enable_field_column_pro',
 					'icon'     => 'fa-solid fa-table-columns',
 					'title'    => __('Column - Custom Width', 'ultimate-addons-for-contact-form-7'),
-					'description' => __('We\'re offering advanced column features like <strong>custom column widths</strong> in percent (e.g. 12%, 27% and 61%) and <strong>as many columns in a row</strong> as you need, in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('Get advanced column features like <strong>custom column widths</strong> in percent (e.g. 12%, 27% and 61%) and <strong>as many columns in a row</strong> as you need, in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Custom column widths in percent, e.g. 12%, 27% and 61%', 'ultimate-addons-for-contact-form-7'),
 						__('Add as many columns to a row as you need with "+ Add Column"', 'ultimate-addons-for-contact-form-7'),
@@ -929,7 +929,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 					'addon'    => 'uacf7_enable_range_slider_pro',
 					'icon'     => 'fa-solid fa-sliders',
 					'title'    => __('Range Slider (Pro)', 'ultimate-addons-for-contact-form-7'),
-					'description' => __('We\'re offering advanced range slider features like <strong>3 pre-built slider layouts</strong>, a custom <strong>range label</strong> and <strong>separator</strong>, and <strong>minimum and maximum labels</strong>, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('Get advanced range slider features like <strong>3 pre-built slider layouts</strong>, a custom <strong>range label</strong> and <strong>separator</strong>, and <strong>minimum and maximum labels</strong>, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Range Slider Style: 3 premium pre-built layouts', 'ultimate-addons-for-contact-form-7'),
 						__('Range Label', 'ultimate-addons-for-contact-form-7'),
@@ -941,7 +941,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 					'addon'    => 'uacf7_enable_ip_geo_fields',
 					'icon'     => 'fa-solid fa-earth-americas',
 					'title'    => __('IP Geo Fields', 'ultimate-addons-for-contact-form-7'),
-					'description' => __('We\'re offering advanced location features like detecting the visitor\'s country from their <strong>IP address</strong>, dynamic <strong>Country, State and City</strong> selection, showing <strong>specific countries</strong> only, a <strong>default country</strong>, and auto-generated <strong>City, State and Zip Code</strong> fields, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('Get advanced location features like detecting the visitor\'s country from their <strong>IP address</strong>, dynamic <strong>Country, State and City</strong> selection, showing <strong>specific countries</strong> only, a <strong>default country</strong>, and auto-generated <strong>City, State and Zip Code</strong> fields, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Auto complete: detect the visitor\'s country from their IP address', 'ultimate-addons-for-contact-form-7'),
 						__('Dynamic selection: populate Countries, States and Cities', 'ultimate-addons-for-contact-form-7'),
@@ -954,7 +954,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 					'addon'    => 'uacf7_enable_product_dropdown_pro',
 					'icon'     => 'fa-solid fa-cart-shopping',
 					'title'    => __('WooCommerce Product Dropdown (Pro)', 'ultimate-addons-for-contact-form-7'),
-					'description' => __('We\'re offering advanced product dropdown features like <strong>multiple product selection</strong>, the <strong>total price</strong> of selected products, showing products by <strong>ID, category or tag</strong>, custom <strong>product order</strong>, and a <strong>grid layout</strong> with thumbnails, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('Get advanced product dropdown features like <strong>multiple product selection</strong>, the <strong>total price</strong> of selected products, showing products by <strong>ID, category or tag</strong>, custom <strong>product order</strong>, and a <strong>grid layout</strong> with thumbnails, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Multiple product selection', 'ultimate-addons-for-contact-form-7'),
 						__('Display the total price of selected products', 'ultimate-addons-for-contact-form-7'),
@@ -967,7 +967,7 @@ if (! class_exists('UACF7_Pro_Upsell')) {
 					'addon'    => 'uacf7_enable_star_rating_pro',
 					'icon'     => 'fa-solid fa-star',
 					'title'    => __('Star Rating Field (Pro)', 'ultimate-addons-for-contact-form-7'),
-					'description' => __('We\'re offering advanced star rating features like <strong>5 built-in rating styles</strong> and any <strong>Font Awesome icon</strong> as the rating icon, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
+					'description' => __('Get advanced star rating features like <strong>5 built-in rating styles</strong> and any <strong>Font Awesome icon</strong> as the rating icon, all in our <strong>Pro version</strong>.', 'ultimate-addons-for-contact-form-7'),
 					'features' => array(
 						__('Star Rating Style: 5 built-in rating styles', 'ultimate-addons-for-contact-form-7'),
 						__('Icon Class: use any Font Awesome icon as the rating icon', 'ultimate-addons-for-contact-form-7'),
