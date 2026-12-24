@@ -402,6 +402,19 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.5.61 – 01/12/2026 =
+- Added: Pro addons are listed on the All Addons page with a "View Demo" button and a new "Pro" filter tab (information only, no locked toggles).
+- Improved: Activating the plugin without Contact Form 7 no longer stops with an error screen. A notice now offers a one-click "Install Contact Form 7" / "Activate Contact Form 7" button.
+- Added: All Addons page sidebar with development services, Themefic plugins and helpful resources.
+- Added: A short feature information notice at the bottom of related tabs in the "Addons for CF7 Options" panel.
+- Added: Short feature information notices in the Column, Range Slider, Country Dropdown, WooCommerce Product Dropdown and Star Rating tag generators.
+- Improved: Range Slider tag generator no longer shows disabled Pro-only fields.
+- Improved: Clearer, translatable message when a Pro-only AI form template is selected.
+- Improved: HydraBooking notice now appears only on Ultra Addons / Contact Form 7 screens and stays dismissed once closed.
+- Improved: Review notice wording and permission checks.
+- Improved: Addon toggles on the All Addons page now show a pointer cursor.
+- Improved: When Pro is active but a Pro addon is turned off (or the license is not active), a short notice at the top of the related editor tab and tag generator explains how to enable it.
+
 = 3.5.60 – 23/11/2026 =
 - Improved: Security checks in metabox rendering & backup exports.
 - Improved: Access control in dynamic text shortcodes.
