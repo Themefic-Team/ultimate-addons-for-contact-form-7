@@ -48,3 +48,6 @@ Thumbs.db
 *.mov
 *.wmv
 *.map
+
+# Internal notes (security fix write-ups etc.) - not shipped
+docs
