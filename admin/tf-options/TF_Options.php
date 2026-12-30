@@ -397,7 +397,8 @@ if ( ! class_exists( 'UACF7_Options' ) ) {
 					$depend_visible = ( ! empty( $dependency[4] ) ) ? $dependency[4] : '';
 				}
 
-				$depend .= ' data-controller="' . esc_attr( $data_controller ) . '' . $parent . '"';
+				// $parent may hold array keys read from stored meta: escape the whole attribute value.
+				$depend .= ' data-controller="' . esc_attr( $data_controller . $parent ) . '"';
 				$depend .= ' data-condition="' . esc_attr( $data_condition ) . '"';
 				$depend .= ' data-value="' . esc_attr( $data_value ) . '"';
 				$depend .= ( ! empty( $data_global ) ) ? ' data-depend-global="true"' : '';
@@ -415,7 +416,7 @@ if ( ! class_exists( 'UACF7_Options' ) ) {
 			?>
 
 			<div class="tf-field tf-field-<?php echo esc_attr( $field['type'] ); ?> <?php echo esc_attr( $class ); ?> <?php echo ! empty( $visible ) ? esc_attr( $visible ) : ''; ?>"
-				<?php echo ! empty( $depend ) ? wp_kses_post( $depend ) : ''; ?>
+				<?php echo ! empty( $depend ) ? $depend : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every attribute value above is esc_attr()-escaped; wp_kses_post() does not escape quotes outside tags. ?>
 				style="<?php echo esc_attr( $field_style ); ?>">
 				<div class="tf-field-wrap">
 					<?php if ( ! empty( $field['label'] ) ) : ?>

@@ -4,8 +4,55 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if ( ! function_exists( 'uacf7_kses_allowed_html_with_style' ) ) {
+	/**
+	 * Allowed tags for the plugin's OWN rendered markup that carries inline <style> blocks.
+	 *
+	 * Never add `style` to the site-wide `post` kses context (wp_kses_allowed_html filter):
+	 * that lets users without unfiltered_html store raw-text <style> elements in posts.
+	 * Pass this list to wp_kses() only for markup the plugin itself builds.
+	 *
+	 * @return array
+	 */
+	function uacf7_kses_allowed_html_with_style() {
+		$allowed          = wp_kses_allowed_html( 'post' );
+		$allowed['style'] = array(
+			'type'  => true,
+			'id'    => true,
+			'media' => true,
+		);
+		return $allowed;
+	}
+}
+
+if ( ! function_exists( 'uacf7_kses_with_style' ) ) {
+	/**
+	 * Sanitize plugin-built markup, keeping its own <style> blocks.
+	 *
+	 * @param string $html Markup built by the plugin.
+	 * @return string
+	 */
+	function uacf7_kses_with_style( $html ) {
+		return wp_kses( (string) $html, uacf7_kses_allowed_html_with_style() );
+	}
+}
+
 /**
- * Include Classes  
+ * Protect the plugin's post meta keys (stored without a leading underscore) so they
+ * cannot be written through the core Custom Fields box by users who can edit a post.
+ */
+add_filter( 'is_protected_meta', 'uacf7_protect_plugin_meta_keys', 10, 3 );
+if ( ! function_exists( 'uacf7_protect_plugin_meta_keys' ) ) {
+	function uacf7_protect_plugin_meta_keys( $protected, $meta_key, $meta_type ) {
+		if ( 'post' === $meta_type && is_string( $meta_key ) && 0 === strpos( $meta_key, 'uacf7_' ) ) {
+			return true;
+		}
+		return $protected;
+	}
+}
+
+/**
+ * Include Classes
  */
 if ( file_exists( UACF7_PATH . 'inc/class-setup-wizard.php' ) ) {
 	require_once UACF7_PATH . 'inc/class-setup-wizard.php';

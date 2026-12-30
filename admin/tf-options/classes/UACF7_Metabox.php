@@ -35,6 +35,29 @@ if ( ! class_exists( 'UACF7_Metabox' ) ) {
 			return new self( $key, $params );
 		}
 
+		/**
+		 * Real WordPress post type this metabox stores its data on.
+		 * The pseudo type `uacf7` means Contact Form 7 forms.
+		 *
+		 * @return string
+		 */
+		public function real_post_type() {
+			return 'uacf7' === $this->metabox_post_type ? 'wpcf7_contact_form' : (string) $this->metabox_post_type;
+		}
+
+		/**
+		 * Whether $post_id is a post this metabox may read from / write to.
+		 * Prevents reading or saving options on unrelated posts (e.g. a Contributor's
+		 * own post passed via ?post= on a Contact Form 7 screen).
+		 *
+		 * @param int $post_id Post ID.
+		 * @return bool
+		 */
+		public function is_valid_post( $post_id ) {
+			$post_id = absint( $post_id );
+			return $post_id > 0 && get_post_type( $post_id ) === $this->real_post_type();
+		}
+
 		/*
 		 * Load fields
 		 * @author Foysal
@@ -119,9 +142,14 @@ if ( ! class_exists( 'UACF7_Metabox' ) ) {
 				$post_id = absint( $_GET['post'] );
 			}
 
+			// Ignore any ID that is not a post of this metabox's type: treat the screen as a new form.
+			if ( ! empty( $post_id ) && ! $this->is_valid_post( $post_id ) ) {
+				$post_id = 0;
+			}
+
 			if ( empty( $post_id ) && function_exists( 'wpcf7_get_current_contact_form' ) ) {
 				$current_cf = wpcf7_get_current_contact_form();
-				if ( $current_cf && method_exists( $current_cf, 'id' ) ) {
+				if ( $current_cf && method_exists( $current_cf, 'id' ) && $this->is_valid_post( $current_cf->id() ) ) {
 					$post_id = $current_cf->id();
 				}
 			}
@@ -284,6 +312,11 @@ if ( ! class_exists( 'UACF7_Metabox' ) ) {
 
 			$post_id = absint( $post_id );
 			if ( empty( $post_id ) ) {
+				return;
+			}
+
+			// Only save on posts of this metabox's own type (save_post fires for every post type).
+			if ( ! $this->is_valid_post( $post_id ) ) {
 				return;
 			}
 

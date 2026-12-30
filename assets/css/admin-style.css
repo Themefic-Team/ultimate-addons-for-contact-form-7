@@ -833,13 +833,17 @@ form.tag-generator-panel[data-version="2"] .control-box{
 }
 .uacf7-addons-settings-page .uacf7-addon-setting-content {
 	display: grid;
-	grid-template-columns: 1fr 1fr 1fr 1fr;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 32px;
 }
+/* The Addons page has no sidebar any more: always one full-width column. */
 .uacf7-addons-settings-page {
 	display: grid;
-	grid-template-columns: 1fr;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 32px;
+}
+.uacf7-addons-settings-page > * {
+	min-width: 0;
 }
 .uacf7-addons-settings-sidebar {
 	padding: 15px;
@@ -1591,11 +1595,8 @@ ul.uacf7-customization-services {
 
 @media screen and (max-width: 1650px) {
 
-    .uacf7-addons-settings-page {
-        grid-template-columns: 3fr 2fr;
-    }
     .uacf7-addons-settings-page .uacf7-addon-setting-content {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 32px;
     }
     .uacf7-addons-settings-page .uacf7-settings-heading .uacf7-settings-heading-wrap .uacf7-addon-filter-cta .uacf7-addon-filter-button {
@@ -1616,9 +1617,6 @@ ul.uacf7-customization-services {
 }
 
 @media screen and (max-width: 1400px) {
-    .uacf7-addons-settings-page {
-        grid-template-columns: 4fr 2fr;
-    }
     .uacf7-sidebar-content ul {
         grid-template-columns: 1fr;
     }
@@ -1665,7 +1663,7 @@ ul.uacf7-customization-services {
         justify-content: left;
     }
     .uacf7-addons-settings-page .uacf7-addon-setting-content {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
     }
     .uacf7-addons-settings-page {
@@ -1696,7 +1694,7 @@ ul.uacf7-customization-services {
         padding: 16px;
     }
     .uacf7-addons-settings-page .uacf7-addon-setting-content {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
     }
     .uacf7-plugin-item {
@@ -1758,19 +1756,19 @@ ul.uacf7-customization-services {
     }
 }
 
-@media screen and (max-width: 760px) { 
-    .uacf7-addons-settings-page {
-        grid-template-columns: 3fr 2fr;
-    }
+@media screen and (max-width: 760px) {
     .uacf7-addons-settings-page .uacf7-addon-setting-content {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 16px;
     }
 }
 
-@media screen and (max-width: 645px) { 
+@media screen and (max-width: 645px) {
     .uacf7-addons-settings-page {
-        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+    .uacf7-addons-settings-page .uacf7-addon-filter-cta {
+        flex-wrap: wrap;
     }
 }
 
