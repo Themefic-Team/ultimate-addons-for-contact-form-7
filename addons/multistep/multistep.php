@@ -22,17 +22,19 @@ class UACF7_MULTISTEP {
 		add_filter( 'uacf7_post_meta_options', array( $this, 'uacf7_post_meta_options_multistep' ), 14, 2 );
 		add_filter( 'uacf7_multistep_steps_names', array( $this, 'uacf7_multistep_steps_names' ), 10, 2 );
 		add_filter( 'uacf7_multistep_step_title', array( $this, 'uacf7_multistep_step_title' ), 10, 2 );
-		// Add to your theme's functions.php or plugin file
-		add_filter( 'wp_kses_allowed_html', array( $this, 'custom_allow_style_tags' ), 10, 2 );
+		// Security: do NOT widen the site-wide `post` kses context with `style`.
+		// Doing so let users without unfiltered_html (e.g. Contributors) store raw <style>
+		// elements in posts. The plugin's own CSS is sanitized with a scoped allow-list
+		// via uacf7_kses_with_style() instead.
 	}
 
+	/**
+	 * Kept for backward compatibility only (third-party code may reference it).
+	 * It no longer adds `style` to any kses context.
+	 *
+	 * @deprecated 3.5.63
+	 */
 	public function custom_allow_style_tags( $allowed_tags, $context ) {
-		// Only apply this to the post context
-		if ( 'post' === $context ) {
-			$allowed_tags['style'] = array(
-				'type' => true, // Allows <style type="text/css">
-			);
-		}
 		return $allowed_tags;
 	}
 
@@ -550,8 +552,11 @@ class UACF7_MULTISTEP {
 					$padding_left = '';
 					$padding_right = '';
 				}
-				$next_prev_style = '<style>.uacf7-prev, .uacf7-next, .wpcf7-submit{' . $padding_top . ' ' . $padding_bottom . ' ' . $padding_left . ' ' . $padding_right . '}  </style>';
-				echo wp_kses_post( $next_prev_style );
+				// Static CSS built only from absint() values: printed directly, not via wp_kses_post().
+				if ( '' !== $padding_top . $padding_left ) {
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- values are absint()-built.
+					echo '<style>.uacf7-prev, .uacf7-next, .wpcf7-submit{' . $padding_top . ' ' . $padding_bottom . ' ' . $padding_left . ' ' . $padding_right . '}</style>';
+				}
 
 
 				if ( ! empty( $all_steps ) ) :
@@ -688,7 +693,8 @@ class UACF7_MULTISTEP {
 
 				$progressbar = ob_get_clean();
 				ob_start();
-				echo wp_kses_post( apply_filters( 'uacf7_progressbar_html', $progressbar, $form, $cfform->id(), $all_steps ) );
+				// Plugin-built progressbar markup (with its own <style> blocks): scoped allow-list, not the global `post` context.
+				echo uacf7_kses_with_style( apply_filters( 'uacf7_progressbar_html', $progressbar, $form, $cfform->id(), $all_steps ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized by wp_kses().
 				ob_start();
 				?>
 				<div class="uacf7-multisetp-form">

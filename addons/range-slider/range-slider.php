@@ -555,7 +555,8 @@ class UACF7_range_Slider {
 
 			<?php
 
-			echo '<div class="uacf7-form-' . esc_attr( $cf->id() ) . '">' . wp_kses_post( $form ) . '</div>';
+			// The form template may already hold the plugin's own <style> blocks (e.g. multistep): keep them via the scoped list.
+			echo '<div class="uacf7-form-' . esc_attr( $cf->id() ) . '">' . uacf7_kses_with_style( $form ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized by wp_kses().
 			$properties['form'] = ob_get_clean();
 
 		}

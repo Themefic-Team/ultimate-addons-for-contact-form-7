@@ -7,6 +7,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  */
 $uacf7_requested_post_id = filter_input( INPUT_GET, 'post', FILTER_VALIDATE_INT );
 $post_id = $uacf7_requested_post_id && $uacf7_requested_post_id > 0 ? absint( $uacf7_requested_post_id ) : 0;
+// Only a real review post; ignore unrelated post IDs.
+if ( $post_id && 'uacf7_review' !== get_post_type( $post_id ) ) {
+	$post_id = 0;
+}
 
 UACF7_Metabox::metabox( 'uacf7_review_opt', array(
 	'title' => __( 'Addons for CF7 Options', 'ultimate-addons-for-contact-form-7' ),

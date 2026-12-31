@@ -1124,13 +1124,24 @@ class UACF7_PDF_GENERATOR {
 			'httpClient' => $safe_http_client,
 		] );
 
-		return new \Mpdf\Mpdf( $merged_config, $container );
+		$mpdf = new \Mpdf\Mpdf( $merged_config, $container );
+
+		/*
+		 * Resolve relative asset paths against the site's own URL.
+		 * By default mPDF builds its base path from the request's Host header, which the
+		 * client controls, and fetches relative paths with fopen() outside the safe HTTP client.
+		 */
+		if ( function_exists( 'home_url' ) ) {
+			$mpdf->SetBasePath( home_url( '/' ) );
+		}
+
+		return $mpdf;
 	}
 
 	/**
 	 * Neutralize any unsafe/SSRF image sources or CSS URLs in rendered HTML before passing to mPDF.
 	 *
-	 * @param string $html
+	 * @param string $html Rendered PDF body HTML.
 	 * @return string
 	 */
 	public function sanitize_pdf_content_urls( $html ) {
@@ -1138,29 +1149,113 @@ class UACF7_PDF_GENERATOR {
 			return $html;
 		}
 
-		// Sanitize src attributes in tags: <img src="..."/>
-		$html = preg_replace_callback( '/(<(?:img|image|source)\s+[^>]*src\s*=\s*["\'])(https?:\/\/[^"\']+)(["\'][^>]*>)/i', function( $matches ) {
-			$url      = $matches[2];
-			$is_local = UACF7_Mpdf_Safe_Http_Client::url_to_local_path( $url );
-			$is_safe  = UACF7_Mpdf_Safe_Http_Client::is_safe_url( $url );
-			if ( ! $is_local && ! $is_safe ) {
-				return $matches[1] . '' . $matches[3];
-			}
-			return $matches[0];
-		}, $html );
+		// Image sources: <img src="...">, <image src>, <source src>, <input src>.
+		$html = preg_replace_callback(
+			'/(<(?:img|image|source|input)\b[^>]*?(?<![\w-])src\s*=\s*)(["\'])(.*?)\2([^>]*>)/is',
+			function ( $matches ) {
+				$url = $this->normalize_pdf_asset_url( $matches[3] );
+				if ( false === $url ) {
+					// Drop the image: an empty or unsafe source would make mPDF fetch the site itself.
+					return '';
+				}
+				return $matches[1] . $matches[2] . $url . $matches[2] . $matches[4];
+			},
+			$html
+		);
 
-		// Sanitize CSS url(...)
-		$html = preg_replace_callback( '/(url\s*\(\s*["\']?)(https?:\/\/[^"\'\)\s]+)(["\']?\s*\))/i', function( $matches ) {
-			$url      = $matches[2];
-			$is_local = UACF7_Mpdf_Safe_Http_Client::url_to_local_path( $url );
-			$is_safe  = UACF7_Mpdf_Safe_Http_Client::is_safe_url( $url );
-			if ( ! $is_local && ! $is_safe ) {
-				return $matches[1] . '' . $matches[3];
-			}
-			return $matches[0];
-		}, $html );
+		// CSS url(...) inside style attributes.
+		$html = preg_replace_callback(
+			'/((?<![\w-])style\s*=\s*)(["\'])(.*?)\2/is',
+			function ( $matches ) {
+				return $matches[1] . $matches[2] . $this->sanitize_pdf_css_urls( $matches[3] ) . $matches[2];
+			},
+			$html
+		);
+
+		// CSS url(...) inside <style> blocks.
+		$html = preg_replace_callback(
+			'/(<style\b[^>]*>)(.*?)(<\/style>)/is',
+			function ( $matches ) {
+				return $matches[1] . $this->sanitize_pdf_css_urls( $matches[2] ) . $matches[3];
+			},
+			$html
+		);
 
 		return $html;
+	}
+
+	/**
+	 * Neutralize unsafe CSS url(...) values. An unsafe or empty value becomes "none".
+	 *
+	 * @param string $css CSS text.
+	 * @return string
+	 */
+	private function sanitize_pdf_css_urls( $css ) {
+		return preg_replace_callback(
+			'/url\(\s*(["\']?)(.*?)\1\s*\)/i',
+			function ( $matches ) {
+				$url = $this->normalize_pdf_asset_url( $matches[2] );
+				if ( false === $url ) {
+					return 'none';
+				}
+				return 'url(' . $matches[1] . $url . $matches[1] . ')';
+			},
+			$css
+		);
+	}
+
+	/**
+	 * Decide how mPDF may load an asset referenced in the PDF body.
+	 *
+	 * Returns the value to put back into the HTML, or false when the asset must not be loaded.
+	 * - Empty values are dropped (mPDF would otherwise request the site's base URL).
+	 * - data: URIs (signatures) and #fragments are kept.
+	 * - Existing local files (absolute path or file://) are kept: they are read from disk.
+	 * - http(s) URLs are kept when they map to a local file or pass the SSRF check.
+	 * - Relative and protocol-relative paths are made absolute against home_url(), so that
+	 *   they go through the safe HTTP client instead of mPDF's own fopen().
+	 * - Any other scheme is dropped.
+	 *
+	 * @param string $raw Attribute or CSS value, possibly HTML-encoded.
+	 * @return string|false
+	 */
+	private function normalize_pdf_asset_url( $raw ) {
+		$raw   = trim( (string) $raw );
+		$value = trim( wp_specialchars_decode( $raw, ENT_QUOTES ), " \t\n\r\0\x0B\"'" );
+
+		if ( '' === $value ) {
+			return false;
+		}
+
+		if ( 0 === stripos( $value, 'data:' ) || 0 === strpos( $value, '#' ) ) {
+			return $raw;
+		}
+
+		// Existing local file given as an absolute filesystem path or file:// URL.
+		$is_fs_path = 0 === stripos( $value, 'file://' ) || preg_match( '#^(?:/|[a-z]:[\\\\/])#i', $value );
+		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- file_exists() emits a warning for paths outside open_basedir; that simply means "not a local file".
+		if ( $is_fs_path && 0 !== strpos( $value, '//' ) && @file_exists( preg_replace( '#^file://#i', '', $value ) ) ) {
+			return $raw;
+		}
+
+		if ( 0 === strpos( $value, '//' ) ) {
+			// Protocol-relative URL.
+			$absolute = ( is_ssl() ? 'https:' : 'http:' ) . $value;
+		} elseif ( preg_match( '#^https?://#i', $value ) ) {
+			$absolute = $value;
+		} elseif ( preg_match( '#^[a-z][a-z0-9+.\-]*:#i', $value ) ) {
+			// Any other scheme, for example javascript, phar or gopher.
+			return false;
+		} else {
+			// Relative or root-relative path: resolve against the site, never the Host header.
+			$absolute = WP_Http::make_absolute_url( $value, home_url( '/' ) );
+		}
+
+		if ( UACF7_Mpdf_Safe_Http_Client::url_to_local_path( $absolute ) || UACF7_Mpdf_Safe_Http_Client::is_safe_url( $absolute ) ) {
+			return $absolute === $value ? $raw : esc_attr( $absolute );
+		}
+
+		return false;
 	}
 
 	/**

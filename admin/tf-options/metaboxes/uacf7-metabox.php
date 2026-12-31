@@ -18,7 +18,12 @@ if ( ! $uacf7_requested_page && isset( $_GET['page'] ) ) {
 }
 $uacf7_requested_page = is_string( $uacf7_requested_page ) ? sanitize_key( $uacf7_requested_page ) : '';
 
-if ( $uacf7_requested_post_id && $uacf7_requested_post_id > 0 && ( 'wpcf7' === $uacf7_requested_page || false !== strpos( $uacf7_requested_page, 'wpcf7' ) ) ) {
+if (
+	$uacf7_requested_post_id && $uacf7_requested_post_id > 0
+	&& ( 'wpcf7' === $uacf7_requested_page || false !== strpos( $uacf7_requested_page, 'wpcf7' ) )
+	// Only a real Contact Form 7 form; any other post ID is treated as a new form with no stored options.
+	&& 'wpcf7_contact_form' === get_post_type( absint( $uacf7_requested_post_id ) )
+) {
 	$uacf7_post_id = absint( $uacf7_requested_post_id );
 } else {
 	$uacf7_post_id = 0;

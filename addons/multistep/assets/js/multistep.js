@@ -6,7 +6,11 @@
             var repeater_count = jQuery(this).find('.uacf7-repeater-count').val();
 
             var uacf7_sid = 1;
-            var form_id = jQuery(this).find("input[name=_wpcf7]").val();
+            var form_id = String(jQuery(this).find("input[name=_wpcf7]").val() || '');
+            // Only real Contact Form 7 forms (numeric id); ignore look-alike markup in post content.
+            if (!/^[0-9]+$/.test(form_id)) {
+                return;
+            }
             var uacf7_next = jQuery(this).find('.uacf7-next[data-form-id="' + form_id + '"]');
             var uacf7_prev = jQuery(this).find('.uacf7-prev[data-form-id="' + form_id + '"]');
             var uacf7_step = '.uacf7-step-' + form_id;
@@ -207,7 +211,8 @@
                                     jQuery('.wpcf7-form-control', this).addClass('wpcf7-not-valid');
                                     jQuery('[aria-invalid]', this).attr('aria-invalid', 'true');
 
-                                    jQuery(this).append('<span class="wpcf7-not-valid-tip" aria-hidden="true">' + n.message + '</span>');
+                                    // Insert the message as text, never as HTML.
+                                    jQuery(this).append(jQuery('<span class="wpcf7-not-valid-tip" aria-hidden="true"></span>').text(String(n.message || '')));
 
                                 });
                             });
