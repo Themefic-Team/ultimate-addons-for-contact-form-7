@@ -33,6 +33,18 @@ if ( ! class_exists( 'UACF7_repeater' ) ) {
 					$data = $this->value;
 				}
 
+				// Row keys come from stored meta and are joined into field names / attributes:
+				// accept only integer row keys with array rows, drop anything else.
+				if ( is_array( $data ) ) {
+					$clean_data = array();
+					foreach ( $data as $row_key => $row_value ) {
+						if ( ( is_int( $row_key ) || ctype_digit( (string) $row_key ) ) && is_array( $row_value ) ) {
+							$clean_data[ $row_key ] = $row_value;
+						}
+					}
+					$data = $clean_data;
+				}
+
 				$max_index = ! empty( $data ) && is_array( $data ) ? max( array_keys( $data ) ) : 0;
 			}
 
@@ -216,6 +228,16 @@ if ( ! class_exists( 'UACF7_repeater' ) ) {
 
 		}
 		public function sanitize() {
+			// Store only integer row keys (they are later joined into field names / attributes).
+			if ( is_array( $this->value ) ) {
+				$clean = array();
+				foreach ( $this->value as $row_key => $row_value ) {
+					if ( is_int( $row_key ) || ctype_digit( (string) $row_key ) ) {
+						$clean[ $row_key ] = $row_value;
+					}
+				}
+				return $clean;
+			}
 			return $this->value;
 		}
 	}

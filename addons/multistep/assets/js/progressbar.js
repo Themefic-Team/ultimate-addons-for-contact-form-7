@@ -1,9 +1,36 @@
 (function ($) {
 
+    /**
+     * Resolve "#id" / ".class" references from markup attributes WITHOUT ever letting
+     * jQuery parse them as HTML. Passing an attacker-controlled href to $() builds
+     * elements (e.g. "<img src=x onerror=...>") and runs script.
+     */
+    function uacf7SafeIdTarget(ref) {
+        if (typeof ref !== 'string' || !/^#[A-Za-z0-9_-]+$/.test(ref)) {
+            return $();
+        }
+        var el = document.getElementById(ref.slice(1));
+        return el ? $(el) : $();
+    }
+
+    function uacf7SafeClassTarget(ref, $context) {
+        if (typeof ref !== 'string' || !/^\.[A-Za-z0-9_-]+$/.test(ref)) {
+            return $();
+        }
+        return $context.find(ref);
+    }
+
     function initUacf7Progressbar($scope) {
         $scope.find('.wpcf7-form').each(function () {
-                var form_id = $(this).find("input[name=_wpcf7]").val(),
-                navListItems  = $(this).find('.uacf7-steps div.setup-panel div a[data-form-id="' + form_id + '"]'),
+                var $form = $(this),
+                form_id = String($form.find("input[name=_wpcf7]").val() || '');
+
+                // Only bind to real Contact Form 7 forms rendered by the plugin (numeric form id).
+                if (!/^[0-9]+$/.test(form_id)) {
+                    return;
+                }
+
+                var navListItems  = $(this).find('.uacf7-steps div.setup-panel div a[data-form-id="' + form_id + '"]'),
                 allWells      = $(this).find('.uacf7-step'),
                 allNextBtn    = $(this).find('.uacf7-next[data-form-id="' + form_id + '"]'),
                 allPrevBtn    = $(this).find('.uacf7-prev[data-form-id="' + form_id + '"]'),
@@ -13,8 +40,8 @@
 
                 navListItems.click(function (e) { 
                     e.preventDefault();
-                    var $target = $($(this).attr('href')),
-                        title   = $($(this).attr('title-id')),
+                    var $target = uacf7SafeIdTarget($(this).attr('href')),
+                        title   = uacf7SafeClassTarget($(this).attr('title-id'), $form),
                         $item   = $(this);
                     if(!$item.hasClass('completed')){
 

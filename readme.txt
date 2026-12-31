@@ -4,7 +4,7 @@ Tags: contact form, contact form 7, forms, custom form, form builder
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.5.62
+Stable tag: 3.5.63
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -401,6 +401,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 53. Range Slider Pro (Form Example)
 
 == Changelog ==
+
+= 3.5.63 – 31/12/2026 =
+- Fixed: PDF Generator security issue (SSRF).
+- Improved: Faster PDF generation when an image field is empty.
 
 = 3.5.62 – 24/12/2026 =
 - Improved: Improved PDF storage and download security.
